@@ -1,0 +1,82 @@
+[package]
+name = "victim-of-time"
+version = "0.1.0"
+edition = "2024"
+authors = ["Daniel Ramke <genshin.exepta@outlook.com>", "Felix Werner <flexwurm@gmail.com>"]
+
+[[bin]]
+name = "victim-of-time"
+path = "src/main.rs"
+
+[workspace]
+members = [
+    "crates/game_core",
+    "crates/game_ui"
+]
+
+[features]
+v_ram_nvml = []   # NVIDIA per-process via NVML (Windows/Linux)
+v_ram_dxgi = []   # Windows adapter-wide via DXGI (AMD & NVIDIA)
+v_ram_metal = []  # macOS device-wide via Metal
+
+##############################################
+#                 Profiles                   #
+##############################################
+
+[profile.release]
+panic = "unwind"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = true
+
+##############################################
+#                  Crates                    #
+##############################################
+
+# All game relevant structs, events, func etc..
+[dependencies.game_core]
+path = "crates/game_core"
+features = ["v_ram_nvml", "v_ram_dxgi", "v_ram_metal"]
+
+# Game uis and all ui objects present here
+[dependencies.game_ui]
+path = "crates/game_ui"
+
+##############################################
+#               Dependencies                 #
+##############################################
+
+[dependencies.bevy]
+version = "0.17.2"
+default-features = true
+
+[dependencies.bevy-inspector-egui]
+version = "0.35.0"
+
+[dependencies.tracing-subscriber]
+version = "0.3.19"
+
+[dependencies.chrono]
+version = "0.4.41"
+features = ["clock"]
+
+[dependencies.dotenvy]
+version = "0.15.7"
+
+[dependencies.tracing]
+version = "0.1.41"
+
+##############################################
+#             Dev-Dependencies               #
+##############################################
+
+[dev-dependencies.serial_test]
+version = "3.2.0"
