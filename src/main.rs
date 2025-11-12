@@ -75,7 +75,7 @@ fn init_bevy_app(app: &mut App, config: &GlobalConfig) {
         .add_plugins(DefaultPlugins.set(
             WindowPlugin {
                 primary_window: Some(Window {
-                    title: String::from("Gear Born"),
+                    title: String::from("Victim of Time"),
                     mode: if config.graphics_config.fullscreen { WindowMode::BorderlessFullscreen(MonitorSelection::Primary) } else { WindowMode::Windowed }, //BorderlessFullscreen(MonitorSelection::Primary)
                     resolution: WindowResolution::new(
                         config.graphics_config.get_window_width(),
@@ -258,7 +258,7 @@ mod manager {
 
             app.add_plugins(GameWorldCameraPlugin);
 
-            app.add_systems(Startup, setup_shadow_map);
+            app.add_systems(Startup, (setup_shadow_map, generate_plane));
             app.add_systems(Update, toggle_world_inspector);
         }
     }
@@ -278,6 +278,33 @@ mod manager {
         if keyboard.just_pressed(key) {
             debug_context.0 = !debug_context.0;
         }
+    }
+
+    fn generate_plane(mut commands: Commands,
+                      mut meshes: ResMut<Assets<Mesh>>,
+                      mut materials: ResMut<Assets<StandardMaterial>>,
+    ) {
+        let plane_mesh = meshes.add(Plane3d::default().mesh().size(100.0, 100.0));
+        let plane_mat  = materials.add(StandardMaterial {
+            base_color: Color::srgb(0.6, 0.6, 0.6),
+            ..default()
+        });
+
+        commands.spawn((
+            Name::new("Test Ground"),
+            Mesh3d(plane_mesh),
+            MeshMaterial3d(plane_mat),
+            Transform::default(),
+        ));
+
+        commands.spawn((
+            DirectionalLight {
+                shadows_enabled: true,
+                ..default()
+            },
+            Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -1.2, 1.0, 0.0)),
+        ));
+
     }
 
 }
