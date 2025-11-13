@@ -11,6 +11,7 @@ path = "src/main.rs"
 [workspace]
 members = [
     "crates/game_core",
+    "crates/game_service",
     "crates/game_ui"
 ]
 
@@ -45,6 +46,10 @@ debug = true
 [dependencies.game_core]
 path = "crates/game_core"
 features = ["v_ram_nvml", "v_ram_dxgi", "v_ram_metal"]
+
+# ALl game relevant services like character loader or systems.
+[dependencies.game_service]
+path = "crates/game_service"
 
 # Game uis and all ui objects present here
 [dependencies.game_ui]

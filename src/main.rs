@@ -242,6 +242,7 @@ mod manager {
     use game_core::GameCorePlugin;
     use game_core::system::config::GlobalConfig;
     use game_core::system::debug::WorldInspectorState;
+    use game_service::GameServicePlugin;
     use game_ui::GameUiPlugin;
 
     pub struct ManagerPlugin;
@@ -253,6 +254,7 @@ mod manager {
 
             app.add_plugins((
                 GameCorePlugin,
+                GameServicePlugin,
                 GameUiPlugin
             ));
 

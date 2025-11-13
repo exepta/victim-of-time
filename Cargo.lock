@@ -2706,6 +2706,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "game_service"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "game_core",
+]
+
+[[package]]
 name = "game_ui"
 version = "0.1.0"
 dependencies = [
@@ -5319,6 +5327,7 @@ dependencies = [
  "chrono",
  "dotenvy",
  "game_core",
+ "game_service",
  "game_ui",
  "serial_test",
  "tracing",
